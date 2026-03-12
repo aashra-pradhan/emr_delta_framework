@@ -1,0 +1,44 @@
+tables:
+  # -------------------- DIMENSION TABLES --------------------
+  customers:
+    source_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/landing/customers/"
+    bronze_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/bronze/customers/"
+    silver_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/silver/dim_customer/"
+    file_format: "csv"
+    merge_keys:
+      - customer_id
+    surrogate_key: customer_sk
+
+  products:
+    source_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/landing/products/"
+    bronze_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/bronze/products/"
+    silver_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/silver/dim_product/"
+    file_format: "csv"
+    merge_keys:
+      - product_id
+    surrogate_key: product_sk
+
+  locations:
+    source_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/landing/locations/"
+    bronze_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/bronze/locations/"
+    silver_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/silver/dim_location/"
+    file_format: "csv"
+    merge_keys:
+      - location_id
+    surrogate_key: location_sk
+
+  # -------------------- FACT TABLE --------------------
+  sales:
+    source_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/landing/sales/"
+    bronze_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/bronze/sales/"
+    silver_path: "s3://ycotekworkshop-bucket/aashra_emr/framework/silver/fact_sales/"
+    file_format: "csv"
+    merge_keys:
+      - order_id
+    dimension_lookups:
+      customers:
+        - "customer_id -> customer_sk"
+      products:
+        - "product_id -> product_sk"
+      locations:
+        - "location_id -> location_sk"
